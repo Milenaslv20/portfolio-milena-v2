@@ -8,6 +8,8 @@ export interface Project {
   description: string;
   tags: string[];
   image: string;
+  /** CSS object-position for the project image when it doesn't fit the 16:10 frame */
+  imagePosition?: string;
   liveUrl?: string;
   repoUrl?: string;
   bgImage?: string;
@@ -24,7 +26,7 @@ export interface Translation {
   hero: { title: string; subtitle: string; cta: string; ctaLink: string };
   about: { title: string; lang: string; paragraphs: string[]; skills: string; langs: string; highlightsLabel: string; highlights: Highlight[] };
   projects: { title: string; items: Project[] };
-  contact: { title: string; subtitle: string; emailLabel: string; phoneLabel: string; locationLabel: string; linkedinLabel: string };
+  contact: { title: string; subtitle: string; emailLabel: string; phoneLabel: string; locationLabel: string; linkedinLabel: string; emailCta: string; profileCta: string };
   thanks: { title: string; message: string; cta: string };
   footer: string;
 }
@@ -58,7 +60,7 @@ export const TRANSLATIONS: Record<Lang, Translation> = {
       title: 'Projetos',
       items: [
         { name: 'Gerador de Ordem de Serviço Aéreo', description: 'Aplicação para criação de documentos ordens de serviço aéreo de maneira automatizada.', tags: ['HTML', 'CSS', 'JavaScript', 'NodeJs'], image: 'images/project-1.png', bgImage: 'images/project-bg/gradient.svg', liveUrl: 'https://gerador-ordem-servico-aereo.onrender.com/' },
-        { name: 'Relatório de dados de crimes ambientais', description: 'Relatório detalhado sobre dados de crimes ambientais coletados e informativos sobre a importância de denúncias.', tags: ['HTML', 'CSS', 'JavaScript', 'PowerBI', 'Excel', 'Figma'], image: 'images/project-2.png', bgImage: 'images/project-bg/gradient.svg', liveUrl: 'https://milenaslv20.github.io/Relatorio-Ambiental/' },
+        { name: 'Relatório de dados de crimes ambientais', description: 'Relatório detalhado sobre dados de crimes ambientais coletados e informativos sobre a importância de denúncias.', tags: ['HTML', 'CSS', 'JavaScript', 'PowerBI', 'Excel', 'Figma'], image: 'images/project-2.png', imagePosition: '72% center', bgImage: 'images/project-bg/gradient.svg', liveUrl: 'https://milenaslv20.github.io/Relatorio-Ambiental/' },
         { name: 'Registro de Funcionários', description: 'Sistema de gerenciamento de funcionários com cadastro, atualização e exclusão de informações. Usuário de acesso no repositório Github', tags: ['HTML', 'CSS', 'JavaScript', 'NodeJs'], image: 'images/project-3.png', bgImage: 'images/project-bg/gradient.svg', liveUrl: 'https://vertix-web.onrender.com' },
       ]
     },
@@ -68,7 +70,9 @@ export const TRANSLATIONS: Record<Lang, Translation> = {
       emailLabel: 'E-mail',
       phoneLabel: 'Telefone',
       locationLabel: 'Localização',
-      linkedinLabel: 'LinkedIn'
+      linkedinLabel: 'LinkedIn',
+      emailCta: 'Enviar e-mail',
+      profileCta: 'Ver perfil'
     },
     thanks: {
       title: 'Obrigada!',
@@ -106,7 +110,7 @@ export const TRANSLATIONS: Record<Lang, Translation> = {
       title: 'Projects',
       items: [
         { name: 'Aero Service Order Generator', description: 'Application for creating automated aero service orders documents.', tags: ['HTML', 'CSS', 'JavaScript', 'NodeJs'], image: 'images/project-1.png', bgImage: 'images/project-bg/gradient.svg', liveUrl: 'https://gerador-ordem-servico-aereo.onrender.com/' },
-        { name: 'Ambiental Crime Report', description: 'Detailed report on environmental crime data collected and information on the importance of reports.', tags: ['HTML', 'CSS', 'JavaScript', 'PowerBI', 'Excel', 'Figma'], image: 'images/project-2.png', bgImage: 'images/project-bg/gradient.svg', liveUrl: 'https://milenaslv20.github.io/Relatorio-Ambiental/' },
+        { name: 'Ambiental Crime Report', description: 'Detailed report on environmental crime data collected and information on the importance of reports.', tags: ['HTML', 'CSS', 'JavaScript', 'PowerBI', 'Excel', 'Figma'], image: 'images/project-2.png', imagePosition: '72% center', bgImage: 'images/project-bg/gradient.svg', liveUrl: 'https://milenaslv20.github.io/Relatorio-Ambiental/' },
         { name: 'Employee Registration System', description: 'Employee management system with registration, update and deletion of information. User access available in the GitHub repository.', tags: ['HTML', 'CSS', 'JavaScript', 'NodeJs'], image: 'images/project-3.png', bgImage: 'images/project-bg/gradient.svg', liveUrl: 'https://vertix-web.onrender.com' },
       ]
     },
@@ -116,7 +120,9 @@ export const TRANSLATIONS: Record<Lang, Translation> = {
       emailLabel: 'E-mail',
       phoneLabel: 'Phone',
       locationLabel: 'Location',
-      linkedinLabel: 'LinkedIn'
+      linkedinLabel: 'LinkedIn',
+      emailCta: 'Send e-mail',
+      profileCta: 'View profile'
     },
     thanks: {
       title: 'Thanks',

@@ -148,37 +148,46 @@
   <section id="projetos" class="section section-alt">
     <div class="container" id="projetos_nav">
       <h2 class="section-title-left reveal">{{ t.projects.title }}</h2>
-      <div class="cards">
-        <article class="card reveal" *ngFor="let project of t.projects.items; let i = index; trackBy: trackByIndex"
+      <div class="projects">
+        <article class="project reveal" *ngFor="let project of t.projects.items; let i = index; trackBy: trackByIndex"
+          [class.project--reverse]="i % 2 === 1"
           [class.reveal-left]="i % 2 === 0"
-          [class.reveal-right]="i % 2 === 1"
-          [class.card--clickable]="project.liveUrl"
-          [attr.role]="project.liveUrl ? 'link' : null"
-          [attr.tabindex]="project.liveUrl ? 0 : null"
-          (click)="openProject(project)"
-          (keydown.enter)="openProject(project)">
-          <div class="card-bg">
-            <img *ngIf="project.bgImage" [src]="project.bgImage" alt="" />
-          </div>
-          <div class="card-media">
-            <img [src]="project.image" [alt]="project.name" />
+          [class.reveal-right]="i % 2 === 1">
+          <div class="project-media">
+            <img [src]="project.image" [alt]="project.name" [style.object-position]="project.imagePosition" />
           </div>
 
-          <div class="card-body">
-            <div class="texts">
-              <h3 class="card-title">{{ project.name }}</h3>
-              <p class="card-text">{{ project.description }}</p>
-              <div class="card-tags">
-                <span class="tag" *ngFor="let tag of project.tags">{{ tag }}</span>
+          <div class="project-content">
+            <div class="project-box-wrap">
+              <div class="project-head">
+                <h3 class="project-title">{{ project.name }}</h3>
               </div>
-            </div>
-            <div class="card-links" *ngIf="project.liveUrl || project.repoUrl">
-              <a class="card-link" *ngIf="project.liveUrl" [href]="project.liveUrl" target="_blank" rel="noopener" (click)="$event.stopPropagation()">
-                {{ lang() === 'pt' ? 'Ver Projeto' : 'View Project' }} <span class="card-link-arrow">&rsaquo;</span>
-              </a>
-              <a class="card-link card-link--outline" *ngIf="project.repoUrl" [href]="project.repoUrl" target="_blank" rel="noopener" (click)="$event.stopPropagation()">
-                {{ lang() === 'pt' ? 'Código' : 'Code' }}
-              </a>
+
+              <div class="project-box"
+                [class.project-box--clickable]="project.liveUrl"
+                [attr.role]="project.liveUrl ? 'link' : null"
+                [attr.tabindex]="project.liveUrl ? 0 : null"
+                (click)="openProject(project)"
+                (keydown.enter)="openProject(project)">
+                <div class="project-box-bg">
+                  <img *ngIf="project.bgImage" [src]="project.bgImage" alt="" />
+                </div>
+                <div class="project-box-body">
+                  <p class="project-text">{{ project.description }}</p>
+                  <div class="project-tags">
+                    <span class="tag" *ngFor="let tag of project.tags">{{ tag }}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-links" *ngIf="project.liveUrl || project.repoUrl">
+                <a class="card-link" *ngIf="project.liveUrl" [href]="project.liveUrl" target="_blank" rel="noopener">
+                  {{ lang() === 'pt' ? 'Ver Projeto' : 'View Project' }} <span class="card-link-arrow">&rsaquo;</span>
+                </a>
+                <a class="card-link card-link--outline" *ngIf="project.repoUrl" [href]="project.repoUrl" target="_blank" rel="noopener">
+                  {{ lang() === 'pt' ? 'Código' : 'Code' }}
+                </a>
+              </div>
             </div>
           </div>
         </article>
@@ -190,60 +199,59 @@
     <div class="container">
       <h2 class="section-title-left reveal">{{ t.contact.title }}</h2>
       <p class="section-intro-left reveal">{{ t.contact.subtitle }}</p>
-      <div class="split-grid">
-        <div class="contact-list">
-          <a class="contact-item reveal" href="mailto:milenaslvmedeiros@hotmail.com">
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <div class="contact-art" aria-hidden="true">
+            <span class="spark spark--1"></span><span class="spark spark--2"></span><span class="spark spark--3"></span>
             <span class="contact-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                <polyline points="22,6 12,13 2,6"></polyline>
-              </svg>
-            </span>
-            <span class="contact-info">
-              <span class="contact-label">{{ t.contact.emailLabel }}</span>
-              <span class="contact-value">milenaslvmedeiros&#64;hotmail.com</span>
-              <span class="contact-value">milenaslvmedeiros&#64;gmail.com</span>
-            </span>
-          </a>
-          <a class="contact-item reveal" href="https://www.github.com/Milenaslv20" target="_blank" rel="noopener">
-            <span class="contact-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-              </svg>
-            </span>
-            <span class="contact-info">
-              <span class="contact-label">GitHub</span>
-              <span class="contact-value">Milenaslv20</span>
-            </span>
-          </a>
-          <a class="contact-item reveal" href="https://www.linkedin.com/in/milena-medeiros-b068631b1" target="_blank" rel="noopener">
-            <span class="contact-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45z"></path>
-              </svg>
-            </span>
-            <span class="contact-info">
-              <span class="contact-label">{{ t.contact.linkedinLabel }}</span>
-              <span class="contact-value">Milena Medeiros</span>
-            </span>
-          </a>
-        </div>
-        <div class="contact-orbit reveal" aria-hidden="true">
-          <span class="orbit-glow"></span>
-          <span class="orbit-ring orbit-ring--outer">
-            <span class="orbit-node orbit-node--a">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
             </span>
-            <span class="orbit-node orbit-node--b">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45z"/></svg>
+          </div>
+          <div class="contact-body">
+            <h3 class="contact-title">Hotmail</h3>
+            <p class="contact-text">milenaslvmedeiros&#64;hotmail.com</p>
+            <a class="contact-btn" href="mailto:milenaslvmedeiros@hotmail.com">{{ t.contact.emailCta }}</a>
+          </div>
+        </div>
+
+        <div class="contact-card reveal">
+          <div class="contact-art" aria-hidden="true">
+            <span class="spark spark--1"></span><span class="spark spark--2"></span><span class="spark spark--3"></span>
+            <span class="contact-icon contact-icon--pink">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
             </span>
-          </span>
-          <span class="orbit-ring orbit-ring--inner">
-            <span class="orbit-node orbit-node--c">
+          </div>
+          <div class="contact-body">
+            <h3 class="contact-title">Gmail</h3>
+            <p class="contact-text">milenaslvmedeiros&#64;gmail.com</p>
+            <a class="contact-btn" href="mailto:milenaslvmedeiros@gmail.com">{{ t.contact.emailCta }}</a>
+          </div>
+        </div>
+
+        <div class="contact-card reveal">
+          <div class="contact-art" aria-hidden="true">
+            <span class="spark spark--1"></span><span class="spark spark--2"></span><span class="spark spark--3"></span>
+            <span class="contact-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
             </span>
-          </span>
-          <span class="orbit-core">MM</span>
+          </div>
+          <div class="contact-body">
+            <h3 class="contact-title">GitHub</h3>
+            <a class="contact-btn" href="https://www.github.com/Milenaslv20" target="_blank" rel="noopener">{{ t.contact.profileCta }}</a>
+          </div>
+        </div>
+
+        <div class="contact-card reveal">
+          <div class="contact-art" aria-hidden="true">
+            <span class="spark spark--1"></span><span class="spark spark--2"></span><span class="spark spark--3"></span>
+            <span class="contact-icon contact-icon--blue">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45z"/></svg>
+            </span>
+          </div>
+          <div class="contact-body">
+            <h3 class="contact-title">{{ t.contact.linkedinLabel }}</h3>
+            <a class="contact-btn" href="https://www.linkedin.com/in/milena-medeiros-b068631b1" target="_blank" rel="noopener">{{ t.contact.profileCta }}</a>
+          </div>
         </div>
       </div>
     </div>

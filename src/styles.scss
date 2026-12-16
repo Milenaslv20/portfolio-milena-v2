@@ -12,6 +12,16 @@
   --card-bg-brightness: 0.55;
   --card-bg-opacity: 1;
   --accent-text: #c4b5fd;
+  --glass-tint-strong: rgba(167, 139, 250, 0.28);
+  --glass-tint: rgba(139, 92, 246, 0.12);
+  --glass-tint-soft: rgba(139, 92, 246, 0.04);
+  --glass-base: rgba(31, 32, 32, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-highlight: rgba(255, 255, 255, 0.08);
+  --glass-shadow-alpha: 0.3;
+  --project-glow: rgba(124, 58, 237, 0.85);
+  --contact-btn-border: rgba(196, 181, 253, 0.45);
+  --contact-glow: rgba(124, 58, 237, 0.3);
   color-scheme: dark;
 }
 
@@ -27,6 +37,16 @@
   --card-bg-brightness: 1.1;
   --card-bg-opacity: 0.55;
   --accent-text: #6d28d9;
+  --glass-tint-strong: rgba(196, 181, 253, 0.35);
+  --glass-tint: rgba(221, 214, 254, 0.2);
+  --glass-tint-soft: rgba(221, 214, 254, 0.1);
+  --glass-base: rgba(255, 255, 255, 0.6);
+  --glass-border: rgba(109, 40, 217, 0.15);
+  --glass-highlight: rgba(255, 255, 255, 0.6);
+  --glass-shadow-alpha: 0.12;
+  --project-glow: rgba(139, 92, 246, 0.28);
+  --contact-btn-border: rgba(109, 40, 217, 0.4);
+  --contact-glow: rgba(139, 92, 246, 0.15);
   color-scheme: light;
 }
 
