@@ -21,10 +21,30 @@ export interface Highlight {
   text: string;
 }
 
+export interface AboutFact {
+  label: string;
+  value: string;
+}
+
+export interface StackGroup {
+  label: string;
+  items: string[];
+}
+
 export interface Translation {
   nav: { about: string; projects: string; contact: string; thanks: string };
   hero: { title: string; subtitle: string; cta: string; ctaLink: string };
-  about: { title: string; lang: string; paragraphs: string[]; skills: string; langs: string; highlightsLabel: string; highlights: Highlight[] };
+  about: {
+    title: string;
+    tagline: string;
+    bioLabel: string;
+    paragraphs: string[];
+    facts: AboutFact[];
+    skills: string;
+    stack: StackGroup[];
+    highlightsLabel: string;
+    highlights: Highlight[];
+  };
   projects: { title: string; items: Project[] };
   contact: { title: string; subtitle: string; emailLabel: string; phoneLabel: string; locationLabel: string; linkedinLabel: string; emailCta: string; profileCta: string };
   thanks: { title: string; message: string; cta: string };
@@ -42,12 +62,22 @@ export const TRANSLATIONS: Record<Lang, Translation> = {
     },
     about: {
       title: 'Sobre Mim',
-      lang: 'Idiomas',
-      langs: 'Inglês',
+      tagline: 'Desenvolvimento fullstack com olhar analítico: do banco de dados à interface.',
+      bioLabel: 'Quem sou',
       paragraphs: [
         'Profissional em Análise e Desenvolvimento de Sistemas com experiência no desenvolvimento de aplicações web fullstack, visualização e modelagem de bancos de dados. Atuo na aplicação de soluções eficientes e otimização de processos, combinando conhecimento técnico e aprendizado contínuo.',
       ],
+      facts: [
+        { label: 'Formação', value: 'Análise e Desenvolvimento de Sistemas' },
+        { label: 'Foco', value: 'Fullstack e dados' },
+        { label: 'Idiomas', value: 'Português e Inglês' }
+      ],
       skills: 'Tecnologias',
+      stack: [
+        { label: 'Front-end', items: ['Angular', 'React', 'JavaScript', 'HTML', 'CSS'] },
+        { label: 'Back-end', items: ['NodeJS', 'SQL'] },
+        { label: 'Dados e design', items: ['Power BI', 'Excel', 'Figma'] }
+      ],
       highlightsLabel: 'O que eu faço',
       highlights: [
         { icon: 'code', title: 'Fullstack web', text: 'Aplicações completas, do front-end ao back-end.' },
@@ -92,12 +122,22 @@ export const TRANSLATIONS: Record<Lang, Translation> = {
     },
     about: {
       title: 'About Me',
-      lang: 'Languages',
-      langs: 'English',
+      tagline: 'Full-stack development with an analytical eye: from the database to the interface.',
+      bioLabel: 'Who I am',
       paragraphs: [
         'Professional with experience in analysis and development of full-stack applications, data visualization and modeling. I work on applying efficient solutions and process optimization, combining technical knowledge and continuous learning.',
       ],
+      facts: [
+        { label: 'Education', value: 'Systems Analysis and Development' },
+        { label: 'Focus', value: 'Full-stack and data' },
+        { label: 'Languages', value: 'Portuguese and English' }
+      ],
       skills: 'Technologies',
+      stack: [
+        { label: 'Front-end', items: ['Angular', 'React', 'JavaScript', 'HTML', 'CSS'] },
+        { label: 'Back-end', items: ['NodeJS', 'SQL'] },
+        { label: 'Data & design', items: ['Power BI', 'Excel', 'Figma'] }
+      ],
       highlightsLabel: 'What I do',
       highlights: [
         { icon: 'code', title: 'Full-stack web', text: 'Complete applications, from front-end to back-end.' },
